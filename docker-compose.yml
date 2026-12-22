@@ -1,0 +1,16 @@
+services:
+  shopping-agent:
+    build: .
+    container_name: shopping-agent
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      DB_PATH: /app/resources/store.db
+    volumes:
+      - shop_data:/app/resources
+    restart: unless-stopped
+
+volumes:
+  shop_data:
